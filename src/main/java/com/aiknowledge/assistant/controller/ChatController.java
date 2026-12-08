@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.aiknowledge.assistant.config.OpenRouterProperties;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -15,9 +16,11 @@ public class ChatController {
 
 
     private final AssistantService assistantService;
+    private final OpenRouterProperties properties;
 
-    public ChatController(AssistantService assistantService){
+    public ChatController(AssistantService assistantService , OpenRouterProperties properties ){
         this.assistantService = assistantService;
+        this.properties = properties;
     }
 
 
@@ -30,7 +33,7 @@ public class ChatController {
                 request.maxTokens()
         );
 
-        return new ChatResponse(answer, "fake");
+        return new ChatResponse(answer, properties.model());
     }
 }
 
